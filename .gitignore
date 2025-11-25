@@ -1,7 +1,6 @@
 *.csv
 
 *.html
-*.png
 
 __pycache__/
 *.pyc

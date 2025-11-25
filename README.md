@@ -1,112 +1,80 @@
+# Hybrid HMM-SVR Crypto Regime Detector
 
-Hybrid HMM-SVR Crypto Regime Detector
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![Framework](https://img.shields.io/badge/Framework-Streamlit-red)
+![ML](https://img.shields.io/badge/ML-Scikit--Learn%20|%20Hmmlearn-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-📊 Overview
+## 📊 Overview
 
-This application is a Market Regime Detector and Volatility Forecaster for cryptocurrency markets. It implements a Hybrid Machine Learning Model that combines Unsupervised Learning (Hidden Markov Models) with Supervised Learning (Support Vector Regression).
+The **Hybrid HMM-SVR Regime Detector** is a specialized financial analytics tool designed to forecast cryptocurrency volatility by understanding market context.
 
-This architecture is strictly aligned with the findings of a Systematic Literature Review (2022) on cryptocurrency volatility, which identified Markov-Switching models as the consensus method for regime detection and SVM/SVR as a top-performing technique for forecasting.
+Unlike traditional linear models, this application implements a **Hybrid Machine Learning Architecture** that combines Unsupervised Learning (**Hidden Markov Models**) with Supervised Learning (**Support Vector Regression**).
 
-🔬 Scientific Basis
+> **Scientific Consensus:** This architecture is strictly aligned with findings from a **Systematic Literature Review (2022)** on cryptocurrency volatility. The review identified Markov-Switching models as the consensus method for regime detection and SVM/SVR as a top-performing technique for non-linear forecasting.
 
-The methodology is derived from the following core findings in financial literature:
+---
 
-Regime Detection (HMM): Markets switch between latent states (e.g., "Steady Bull" vs. "Crash"). Standard models fail to capture these structural breaks. We use Gaussian Hidden Markov Models (HMM) to probabilistically identify these states.
+## 🔬 Scientific Basis
 
-![alt text](image-2.png)
+The methodology is derived from three core concepts in quantitative finance literature:
 
-Volatility Forecasting (SVR): While GARCH is traditional, the literature (e.g., Peng et al. 2018, Aras 2021) suggests that Support Vector Regression (SVR) often outperforms by capturing non-linear patterns.
+### 1. Regime Detection (HMM)
+Financial markets are not stationary; they switch between latent states (e.g., "Steady Bull" vs. "Panic Crash"). Standard models fail to capture these structural breaks. We use **Gaussian Hidden Markov Models (HMM)** to probabilistically identify these hidden states based on observed returns and volatility.
 
-![alt text](image-1.png)
+![HMM Regime Detection](image-2.png)
+*Figure 1: HMM delineating market regimes (Bullish vs. Bearish/Crash).*
 
+### 2. Volatility Forecasting (SVR)
+While GARCH is the traditional econometric approach, modern literature (*Peng et al. 2018, Aras 2021*) suggests that **Support Vector Regression (SVR)** frequently outperforms GARCH in crypto markets by capturing complex, non-linear patterns inherent in digital assets.
 
-The Leverage Effect: Financial markets exhibit "Asymmetric Volatility"—bad news (price drops) generates significantly higher volatility than good news. This model explicitly engineers features to capture this "Downside Impact."
+![SVR Forecasting](image-1.png)
+*Figure 2: SVR capturing non-linear volatility trends compared to actuals.*
 
-![alt text](image.png)
+### 3. The Leverage Effect
+Markets exhibit "Asymmetric Volatility"—bad news (price drops) tends to generate significantly higher future volatility than good news. This model engineers specific features to capture this **"Downside Impact"** or "Smirk. (Notice the red points)"
 
+![Leverage Effect](image.png)
+*Figure 3: The Leverage Effect (Volatility Smile/Smirk) analysis.*
 
-🚀 Features
+---
 
-1. Unsupervised Regime Identification
+## 🚀 Key Features
 
-Automatically detects 2-4 hidden market states (e.g., Calm, Transition, Crash).
+| Feature | Description |
+| :--- | :--- |
+| **Unsupervised Regime ID** | Automatically detects 2-4 hidden market states (Calm, Transition, Crash) and visualizes them directly on price charts. |
+| **Hybrid Forecasting** | Uses the detected **Regime** as a context feature, feeding it into an SVR model to predict next-day volatility risk. |
+| **Metric Tracking** | Real-time calculation of **MSE** (Mean Squared Error) and **MAE** (Mean Absolute Error) to validate model accuracy. |
+| **Leverage Analysis** | Visualizes the "Volatility Smile" to empirically prove that negative returns drive higher risk in your specific dataset. |
 
-Visualizes regimes directly on the price chart.
+---
 
-Uses Volatility and Log Returns as state determinants.
+## 🧠 The Hybrid Pipeline
 
-2. Hybrid Volatility Forecasting
+The model follows a strict three-step pipeline to transform raw data into actionable risk insights.
 
-Uses the detected Regime as a context feature.
+### Step 1: Feature Engineering
+* Calculates **Log Returns** and **Rolling Volatility**.
+* Computes a **Downside Volatility** feature to mathematically represent the leverage effect.
 
-Feeds Regime + Market Data into an SVR (Support Vector Regression) model.
+### Step 2: The "Historian" (Unsupervised HMM)
+* The HMM scans historical data and clusters days into "Regimes" based on statistical behavior.
+* *Logic:* It sorts states such that **State 0 = Lowest Risk** and **State N = Highest Risk**.
 
-Predicts the exact volatility risk for the next day.
+### Step 3: The "Forecaster" (Supervised SVR)
+* The SVR takes the **Regime Label** (from Step 2) combined with recent price action.
+* It fits a regression tube (Epsilon-Tube) to predict tomorrow's volatility, minimizing error while ignoring insignificant market noise.
 
-Metric Tracking: Displays MSE (Mean Squared Error) and MAE (Mean Absolute Error) to validate accuracy.
+---
 
-3. Leverage Effect Analysis
+## 🛠️ Installation
 
-Visualizes the "Volatility Smile/Smirk" to prove that negative returns drive higher risk in your specific dataset.
+### Prerequisites
+Ensure you have Python 3.8+ installed.
 
-🛠️ Installation
+### Dependencies
+This project relies on `hmmlearn` for Markov switching and `scikit-learn` for regression.
 
-Prerequisites
-
-You need Python installed. This app relies on hmmlearn for the Markov models and scikit-learn for the SVR.
-
+```bash
 pip install streamlit yfinance pandas numpy hmmlearn scikit-learn plotly
-
-
-Dependencies
-
-streamlit: UI framework.
-
-yfinance: Fetches historical crypto data.
-
-hmmlearn: Implements the Hidden Markov Models.
-
-scikit-learn: Implements Support Vector Regression and scaling.
-
-plotly: Interactive financial charts.
-
-🏃‍♂️ Usage
-
-Save the application code as hmm_regime.py.
-
-Run the application using Streamlit:
-
-streamlit run hmm_regime.py
-
-
-Configuration:
-
-Ticker: Enter any Yahoo Finance ticker (e.g., BTC-USD, ETH-USD, SOL-USD).
-
-Date Range: Select the historical period for training.
-
-HMM States: Choose how many regimes to detect (Recommended: 3).
-
-🧠 How it Works (The Hybrid Pipeline)
-
-Step 1: Feature Engineering
-
-Calculates Log Returns and Rolling Volatility.
-
-Creates a specific Downside Volatility feature to capture the leverage effect.
-
-Step 2: The "Historian" (HMM)
-
-The HMM scans the history and groups days into clusters (Regimes) based on their statistical behavior.
-
-It sorts them logically (State 0 = Lowest Risk, State N = Highest Risk).
-
-Step 3: The "Forecaster" (SVR)
-
-The SVR takes the Regime Label (from Step 2) plus the recent price action.
-
-It fits a regression tube (Epsilon-Tube) to predict tomorrow's volatility, minimizing error while ignoring small market noise.
-
-📄 License
-
-This project is an educational implementation based on academic research findings regarding financial time-series analysis.
