@@ -20,7 +20,7 @@ Unlike traditional linear models, this application implements a **Hybrid Machine
 The methodology is derived from three core concepts in quantitative finance literature:
 
 ### 1. Regime Detection (HMM)
-Financial markets are not stationary; they switch between latent states (e.g., "Steady Bull" vs. "Panic Crash"). Standard models fail to capture these structural breaks. We use **Gaussian Hidden Markov Models (HMM)** to probabilistically identify these hidden states based on observed returns and volatility.
+Financial markets are not stationary; they switch between latent states (e.g., "Steady Bull" vs. "Panic Crash"). Standard models fail to capture these structural breaks. We use **Gaussian Hidden Markov Models (HMM)** to probabilistically identify these hidden states based on observed returns and volatility. Below is the regime detection for a volatile coin like Solana
 
 ![HMM Regime Detection](image-2.png)
 *Figure 1: HMM delineating market regimes (Bullish vs. Bearish/Crash).*
